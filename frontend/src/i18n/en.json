@@ -1,0 +1,28 @@
+{
+  "common": {
+    "dashboard": "Dashboard",
+    "customers": "Customers",
+    "leads": "Leads",
+    "opportunities": "Opportunities",
+    "tasks": "Tasks",
+    "quotations": "Quotations",
+    "contracts": "Contracts",
+    "tickets": "Support Tickets",
+    "users": "Users",
+    "roles": "Roles & Permissions",
+    "departments": "Departments",
+    "reports": "Reports",
+    "settings": "System Settings",
+    "profile": "User Profile",
+    "logout": "Logout",
+    "search": "Search...",
+    "add": "Add New",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "language": "Language",
+    "vietnamese": "Tiếng Việt",
+    "english": "English"
+  }
+}

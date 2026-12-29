@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="100%" height="100%" style="background-color: #0f172a; font-family: 'Inter', sans-serif;">
+  <defs>
+    <!-- Arrow marker for dependencies -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#6366f1" />
+    </marker>
+    <!-- Arrow marker for DB access -->
+    <marker id="db-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#3b82f6" />
+    </marker>
+    <!-- Arrow marker for notifications -->
+    <marker id="notif-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#f59e0b" />
+    </marker>
+  </defs>
+
+  <!-- Title & Subtitle -->
+  <text x="500" y="35" text-anchor="middle" font-size="22" font-family="'Outfit', sans-serif" font-weight="bold" fill="#f8fafc">Sơ đồ Kiến trúc các Mô-đun (Module Architecture Diagram)</text>
+  <text x="500" y="60" text-anchor="middle" font-size="13" fill="#94a3b8">Luồng nghiệp vụ, giao dịch cơ sở dữ liệu và tương tác giữa các phân hệ CRM</text>
+
+  <!-- 1. Authentication (Security Gate) -->
+  <rect x="400" y="90" width="200" height="60" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="2" />
+  <text x="500" y="118" text-anchor="middle" font-size="14" font-weight="bold" fill="#f8fafc">Authentication</text>
+  <text x="500" y="138" text-anchor="middle" font-size="10" fill="#fca5a5">Xác thực người dùng &amp; Cấp JWT</text>
+
+  <!-- 2. User & Role Management -->
+  <rect x="400" y="200" width="200" height="60" rx="8" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <text x="500" y="228" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">User &amp; Role Management</text>
+  <text x="500" y="248" text-anchor="middle" font-size="10" fill="#94a3b8">Quản lý Tài khoản &amp; Phân quyền</text>
+
+  <!-- 3. Lead Management -->
+  <rect x="100" y="200" width="180" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="190" y="228" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">Lead Management</text>
+  <text x="190" y="246" text-anchor="middle" font-size="10" fill="#94a3b8">Tiếp nhận &amp; Nuôi dưỡng Lead</text>
+
+  <!-- 4. Customer Management -->
+  <rect x="100" y="330" width="180" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="190" y="358" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">Customer Management</text>
+  <text x="190" y="376" text-anchor="middle" font-size="10" fill="#94a3b8">Quản lý Thông tin Khách hàng</text>
+
+  <!-- 5. Opportunity Management -->
+  <rect x="720" y="200" width="180" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="810" y="228" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">Opportunity Management</text>
+  <text x="810" y="246" text-anchor="middle" font-size="10" fill="#94a3b8">Quản lý Cơ hội &amp; Phễu bán hàng</text>
+
+  <!-- 6. Task Management -->
+  <rect x="720" y="330" width="180" height="60" rx="6" fill="#1e293b" stroke="#334155" stroke-width="1.5" />
+  <text x="810" y="358" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">Task Management</text>
+  <text x="810" y="376" text-anchor="middle" font-size="10" fill="#94a3b8">Giao việc &amp; Lên lịch nhiệm vụ</text>
+
+  <!-- 7. Dashboard -->
+  <rect x="220" y="460" width="180" height="60" rx="6" fill="#1d3c2e" stroke="#10b981" stroke-width="2" />
+  <text x="310" y="488" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">Dashboard</text>
+  <text x="310" y="506" text-anchor="middle" font-size="10" fill="#a7f3d0">Báo cáo chỉ số kinh doanh</text>
+
+  <!-- 8. Notification -->
+  <rect x="600" y="460" width="180" height="60" rx="6" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="690" y="488" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">Notification</text>
+  <text x="690" y="506" text-anchor="middle" font-size="10" fill="#fde047">Gửi cảnh báo &amp; Mail thông báo</text>
+
+  <!-- 9. MySQL Database -->
+  <path d="M 400 580 C 400 565, 600 565, 600 580 L 600 625 C 600 640, 400 640, 400 625 Z" fill="#1e293b" stroke="#3b82f6" stroke-width="2.5" />
+  <ellipse cx="500" cy="580" rx="100" ry="15" fill="#1e293b" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="500" y="605" text-anchor="middle" font-size="14" font-weight="bold" fill="#f8fafc">MySQL Database</text>
+  <text x="500" y="620" text-anchor="middle" font-size="10" fill="#94a3b8">Lưu trữ Quan hệ (ACID)</text>
+
+  <!-- Relational Connectors -->
+  <!-- Auth -> User & Role (Dependency check) -->
+  <path d="M 500 150 L 500 190" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow)" />
+  
+  <!-- User & Role -> Services (Access checks) -->
+  <path d="M 400 230 L 290 230" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)" />
+  <path d="M 600 230 L 710 230" stroke="#6366f1" stroke-width="1.2" stroke-dasharray="3 3" marker-end="url(#arrow)" />
+
+  <!-- Lead -> Customer (Conversion) -->
+  <path d="M 190 260 L 190 320" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrow)" />
+  <text x="135" y="295" font-size="10" fill="#10b981" font-weight="bold">Convert Lead</text>
+
+  <!-- Customer -> Opportunity -->
+  <path d="M 280 350 C 420 350, 420 220, 710 220" fill="none" stroke="#6366f1" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="440" y="290" font-size="10" fill="#94a3b8">Liên kết Cơ hội</text>
+
+  <!-- Customer -> Task -->
+  <path d="M 280 370 L 710 370" stroke="#6366f1" stroke-width="1.2" marker-end="url(#arrow)" />
+  <text x="440" y="385" font-size="10" fill="#94a3b8">Giao việc cho Sales</text>
+
+  <!-- Dashboard reads data from modules -->
+  <path d="M 190 390 L 190 480 L 210 480" fill="none" stroke="#10b981" stroke-dasharray="2 2" stroke-width="1.2" marker-end="url(#arrow)" />
+  <path d="M 810 260 L 810 480 L 790 480" fill="none" stroke="#10b981" stroke-dasharray="2 2" stroke-width="1.2" marker-end="url(#arrow)" />
+
+  <!-- Modules trigger Notifications -->
+  <path d="M 280 230 C 340 230, 340 480, 590 480" fill="none" stroke="#f59e0b" stroke-dasharray="2 2" stroke-width="1.2" marker-end="url(#arrow)" />
+  <path d="M 720 350 C 660 350, 660 470, 790 470" fill="none" stroke="#f59e0b" stroke-dasharray="2 2" stroke-width="1.2" />
+
+  <!-- Database Persistence (All core modules link to DB) -->
+  <!-- Lead & Customer -->
+  <path d="M 100 360 C 50 360, 50 600, 390 600" fill="none" stroke="#3b82f6" stroke-width="1.2" marker-end="url(#db-arrow)" />
+  <!-- Opportunity & Task -->
+  <path d="M 900 360 C 950 360, 950 600, 610 600" fill="none" stroke="#3b82f6" stroke-width="1.2" marker-end="url(#db-arrow)" />
+  <!-- User & Role -->
+  <path d="M 580 260 C 580 340, 550 500, 530 550" fill="none" stroke="#3b82f6" stroke-width="1.2" marker-end="url(#db-arrow)" />
+  <!-- Notification -->
+  <path d="M 690 520 L 690 575 L 590 575" fill="none" stroke="#3b82f6" stroke-width="1.2" marker-end="url(#db-arrow)" />
+</svg>

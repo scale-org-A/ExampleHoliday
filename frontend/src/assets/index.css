@@ -1,0 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   ENTERPRISE CRM — PREMIUM SAAS DESIGN SYSTEM
+   Linear / Stripe Style | Light Theme | Inter Font
+   ============================================ */
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(135deg, #F0F4FA 0%, #E6EFF8 50%, #EDF4FC 100%);
+    color: #0F172A;
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1 { font-size: 32px; font-weight: 700; line-height: 1.2; color: #0F172A; }
+  h2 { font-size: 24px; font-weight: 700; line-height: 1.3; color: #0F172A; }
+  h3 { font-size: 20px; font-weight: 600; line-height: 1.4; color: #0F172A; }
+  h4 { font-size: 18px; font-weight: 600; line-height: 1.4; color: #0F172A; }
+  h5 { font-size: 15px; font-weight: 600; color: #0F172A; }
+  h6 { font-size: 13px; font-weight: 600; color: #0F172A; }
+
+  a { color: #2563EB; text-decoration: none; }
+  a:hover { color: #1d4ed8; }
+
+  input, select, textarea, button {
+    font-family: inherit;
+  }
+}
+
+/* ============================================
+   COMPONENT LAYER
+   ============================================ */
+@layer components {
+
+  /* --- Layout --- */
+  .crm-sidebar {
+    @apply w-[280px] shrink-0 flex flex-col h-screen sticky top-0 overflow-hidden;
+    background: rgba(255, 255, 255, 0.85) !important;
+    backdrop-filter: blur(20px) !important;
+    border-right: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: 4px 0 24px rgba(37, 99, 235, 0.04) !important;
+  }
+
+  .crm-main {
+    @apply flex-1 min-w-0 overflow-y-auto;
+  }
+
+  .crm-header {
+    @apply h-[72px] flex items-center justify-between px-8 sticky top-0 z-20;
+    background: rgba(255, 255, 255, 0.75) !important;
+    backdrop-filter: blur(20px) !important;
+    border-bottom: 1px solid rgba(226, 232, 240, 0.7) !important;
+  }
+
+  .crm-page {
+    @apply p-8 space-y-8 max-w-[1400px] mx-auto;
+  }
+
+  /* --- Cards --- */
+  .crm-card {
+    @apply bg-white rounded-[24px] p-6;
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    box-shadow: 0 16px 40px rgba(37, 99, 235, 0.05), 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+    transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+
+  .crm-card-hover {
+    @apply crm-card;
+  }
+
+  .crm-card-hover:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 20px 48px rgba(37, 99, 235, 0.1) !important;
+  }
+
+  /* --- Buttons --- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-[14px] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 select-none disabled:opacity-50 disabled:cursor-not-allowed;
+    height: 48px !important;
+    padding-left: 1.25rem !important;
+    padding-right: 1.25rem !important;
+    font-size: 15px !important;
+  }
+
+  .btn-sm  { 
+    @apply btn text-xs rounded-xl;
+    height: 36px !important;
+    padding-left: 0.875rem !important;
+    padding-right: 0.875rem !important;
+  }
+  .btn-md  { @apply btn; }
+  .btn-lg  { 
+    @apply btn text-base rounded-[16px]; 
+    height: 52px !important;
+    padding-left: 1.5rem !important;
+    padding-right: 1.5rem !important;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25) !important;
+  }
+
+  .btn-primary:hover {
+    filter: brightness(1.04);
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35) !important;
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: #FFFFFF !important;
+    color: #2563EB !important;
+    border: 1px solid #BFDBFE !important;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.04) !important;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(239, 246, 255, 0.7) !important;
+    border-color: #93C5FD !important;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08) !important;
+  }
+
+  .btn-danger {
+    @apply text-white;
+    background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%) !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2) !important;
+  }
+
+  .btn-danger:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.3) !important;
+  }
+
+  .btn-ghost {
+    @apply text-slate-600 border border-transparent hover:bg-slate-100/70 hover:text-slate-900 focus-visible:ring-surface-400;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  /* --- Form Inputs --- */
+  .form-input {
+    @apply w-full bg-white px-4 text-sm text-slate-900 placeholder:text-slate-400 transition-all duration-150;
+    height: 48px !important;
+    border-radius: 14px !important;
+    border: 1px solid #E2E8F0 !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02) !important;
+  }
+
+  .form-input:focus {
+    border-color: #2563EB !important;
+    outline: none !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12) !important;
+  }
+
+  select.form-input {
+    @apply pr-8;
+  }
+
+  textarea.form-input {
+    @apply py-3;
+    height: auto !important;
+  }
+
+  .form-label {
+    @apply block text-xs font-bold text-slate-700 mb-1.5 uppercase tracking-wide;
+  }
+
+  .form-group {
+    @apply flex flex-col gap-1;
+  }
+
+  .form-error {
+    @apply text-xs text-red-500 font-semibold mt-1 flex items-center gap-1;
+  }
+
+  /* --- Badges --- */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .badge-success { @apply badge bg-emerald-50 text-emerald-700 border border-emerald-200; }
+  .badge-warning { @apply badge bg-amber-50 text-amber-700 border border-amber-200; }
+  .badge-danger  { @apply badge bg-red-50 text-red-700 border border-red-200; }
+  .badge-info    { @apply badge bg-blue-50 text-blue-700 border border-blue-200; }
+  .badge-neutral { @apply badge bg-slate-100 text-slate-600 border border-slate-200; }
+  .badge-primary { @apply badge bg-blue-50 text-blue-700 border border-blue-200; }
+
+  /* --- Table --- */
+  .crm-table {
+    @apply w-full text-left border-collapse;
+  }
+
+  .crm-table thead tr {
+    @apply border-b border-[#E2E8F0] bg-[#F8FAFC]/80;
+  }
+
+  .crm-table th {
+    @apply px-5 py-4 text-[12px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap;
+    border-bottom: 2px solid #E2E8F0 !important;
+  }
+
+  .crm-table td {
+    @apply px-5 py-4 text-[14px] font-medium text-slate-700 border-b border-[#F1F5F9] align-middle;
+    height: 64px !important;
+  }
+
+  .crm-table tbody tr {
+    @apply transition-colors duration-200;
+  }
+
+  .crm-table tbody tr:hover td {
+    @apply bg-blue-50/30;
+  }
+
+  .crm-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+
+  /* Typography Classes */
+  .crm-table-company {
+    @apply text-base font-bold text-slate-900 leading-tight block;
+  }
+
+  .crm-table-contact-name {
+    @apply text-[14px] font-bold text-slate-900 block;
+  }
+
+  .crm-table-contact-title {
+    @apply text-xs font-medium text-slate-500 block mt-0.5;
+  }
+
+  .crm-table-email {
+    @apply text-[14px] font-medium text-slate-700;
+  }
+
+  .crm-table-phone {
+    @apply text-[14px] font-medium text-slate-700;
+  }
+
+  /* --- Navigation --- */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-[14px] text-sm font-medium text-slate-600
+           hover:text-blue-600 hover:bg-blue-50/70 transition-all duration-150 cursor-pointer;
+  }
+
+  .nav-item-active {
+    @apply nav-item text-white font-semibold shadow-md shadow-blue-500/20;
+    background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%) !important;
+    color: #ffffff !important;
+  }
+
+  /* --- Section headers --- */
+  .section-title {
+    @apply text-xs font-bold text-slate-400 uppercase tracking-wider px-4 mb-2;
+  }
+
+  /* --- Modal --- */
+  .modal-overlay {
+    @apply fixed inset-0 bg-slate-900/30 backdrop-blur-md z-50 flex items-center justify-center p-4 animate-fade-in;
+  }
+
+  .modal-box {
+    @apply bg-white rounded-[28px] shadow-2xl w-full p-8 animate-scale-in border border-white/80;
+    box-shadow: 0 25px 60px -15px rgba(37, 99, 235, 0.15) !important;
+  }
+
+  /* --- Divider --- */
+  .divider {
+    @apply border-t border-[#E5E7EB] my-5;
+  }
+}
+
+/* ============================================
+   UTILITIES LAYER
+   ============================================ */
+@layer utilities {
+  .text-muted { color: #64748B; }
+  .text-heading { color: #0F172A; }
+  .bg-page { background-color: #F8FAFC; }
+  .bg-card { background-color: #FFFFFF; }
+  .border-default { border-color: #E5E7EB; }
+  .border-subtle { border-color: #F1F5F9; }
+
+  .truncate-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+
+/* ============================================
+   RECHARTS — Light theme overrides
+   ============================================ */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #F1F5F9;
+}
+
+.recharts-default-tooltip {
+  background-color: #ffffff !important;
+  border: 1px solid #E5E7EB !important;
+  border-radius: 12px !important;
+  box-shadow: 0 15px 40px rgba(37,99,235,.08) !important;
+  font-size: 13px !important;
+  padding: 10px 14px !important;
+}
+
+/* Dotted Background utility */
+.bg-dots {
+  background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* ============================================
+   PAGE TRANSITIONS
+   ============================================ */
+@keyframes fadeIn    { from { opacity: 0 }                           to { opacity: 1 } }
+@keyframes slideUp   { from { opacity: 0; transform: translateY(12px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes scaleIn   { from { opacity: 0; transform: scale(0.96) }      to { opacity: 1; transform: scale(1) } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-8px) } to { opacity: 1; transform: translateY(0) } }
+
+.animate-fade-in  { animation: fadeIn  0.2s ease-out both; }
+.animate-slide-up { animation: slideUp 0.25s ease-out both; }
+.animate-scale-in { animation: scaleIn 0.15s ease-out both; }

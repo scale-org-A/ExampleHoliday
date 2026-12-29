@@ -1,0 +1,28 @@
+{
+  "common": {
+    "dashboard": "Bảng điều khiển",
+    "customers": "Khách hàng",
+    "leads": "Khách hàng tiềm năng",
+    "opportunities": "Cơ hội bán hàng",
+    "tasks": "Nhiệm vụ",
+    "quotations": "Báo giá",
+    "contracts": "Hợp đồng",
+    "tickets": "Hỗ trợ (Tickets)",
+    "users": "Người dùng",
+    "roles": "Vai trò & Quyền",
+    "departments": "Phòng ban",
+    "reports": "Báo cáo",
+    "settings": "Cài đặt hệ thống",
+    "profile": "Thông tin cá nhân",
+    "logout": "Đăng xuất",
+    "search": "Tìm kiếm...",
+    "add": "Thêm mới",
+    "edit": "Chỉnh sửa",
+    "delete": "Xóa",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "language": "Ngôn ngữ",
+    "vietnamese": "Tiếng Việt",
+    "english": "English"
+  }
+}

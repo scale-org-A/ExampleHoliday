@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 800" width="100%" height="100%" style="background-color: #0f172a; font-family: 'Inter', sans-serif;">
+  <defs>
+    <!-- Connector marker -->
+    <marker id="db-crow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <circle cx="5" cy="5" r="3" fill="#6366f1" />
+    </marker>
+  </defs>
+
+  <text x="500" y="30" text-anchor="middle" font-size="22" font-family="'Outfit', sans-serif" font-weight="bold" fill="#f8fafc">Relational Database Overview (ERD Summary)</text>
+  <text x="500" y="55" text-anchor="middle" font-size="14" fill="#94a3b8">9 core tables linking CRM workflows, users, permissions and audits</text>
+
+  <!-- Draw tables -->
+  <!-- 1. roles -->
+  <rect x="50" y="90" width="180" height="110" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 50 120 L 230 120" stroke="#6366f1" stroke-width="1.5" />
+  <text x="140" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">roles</text>
+  <text x="60" y="140" font-size="11" font-weight="bold" fill="#fbbf24">PK  id BIGINT</text>
+  <text x="60" y="160" font-size="11" fill="#f8fafc">UK  name VARCHAR</text>
+  <text x="60" y="180" font-size="11" fill="#94a3b8">    description VAR</text>
+
+  <!-- 2. permissions -->
+  <rect x="50" y="240" width="180" height="110" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 50 270 L 230 270" stroke="#6366f1" stroke-width="1.5" />
+  <text x="140" y="262" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">permissions</text>
+  <text x="60" y="290" font-size="11" font-weight="bold" fill="#fbbf24">PK  id BIGINT</text>
+  <text x="60" y="310" font-size="11" fill="#f8fafc">UK  name VARCHAR</text>
+  <text x="60" y="330" font-size="11" fill="#94a3b8">    description VAR</text>
+
+  <!-- 3. role_permissions (join table) -->
+  <rect x="290" y="160" width="180" height="90" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 290 190 L 470 190" stroke="#6366f1" stroke-width="1.5" />
+  <text x="380" y="182" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">role_permissions</text>
+  <text x="300" y="210" font-size="11" font-weight="bold" fill="#f43f5e">PK,FK role_id</text>
+  <text x="300" y="230" font-size="11" font-weight="bold" fill="#f43f5e">PK,FK permission_id</text>
+
+  <!-- 4. users -->
+  <rect x="50" y="400" width="180" height="170" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 50 430 L 230 430" stroke="#6366f1" stroke-width="1.5" />
+  <text x="140" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">users</text>
+  <text x="60" y="450" font-size="11" font-weight="bold" fill="#fbbf24">PK  id BIGINT</text>
+  <text x="60" y="470" font-size="11" fill="#f8fafc">UK  username VAR</text>
+  <text x="60" y="490" font-size="11" fill="#94a3b8">    password VAR</text>
+  <text x="60" y="510" font-size="11" fill="#f8fafc">UK  email VARCHAR</text>
+  <text x="60" y="530" font-size="11" fill="#94a3b8">    status VARCHAR</text>
+  <text x="60" y="550" font-size="11" font-weight="bold" fill="#f43f5e">FK  role_id BIGINT</text>
+
+  <!-- 5. customers -->
+  <rect x="290" y="400" width="180" height="150" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 290 430 L 470 430" stroke="#6366f1" stroke-width="1.5" />
+  <text x="380" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">customers</text>
+  <text x="300" y="450" font-size="11" font-weight="bold" fill="#fbbf24">PK  id BIGINT</text>
+  <text x="300" y="470" font-size="11" fill="#f8fafc">    name VARCHAR</text>
+  <text x="300" y="490" font-size="11" fill="#94a3b8">    phone VARCHAR</text>
+  <text x="300" y="510" font-size="11" fill="#94a3b8">    email VARCHAR</text>
+  <text x="300" y="530" font-size="11" font-weight="bold" fill="#f43f5e">FK  assigned_to_id</text>
+
+  <!-- 6. leads -->
+  <rect x="530" y="90" width="180" height="190" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 530 120 L 710 120" stroke="#6366f1" stroke-width="1.5" />
+  <text x="620" y="112" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">leads</text>
+  <text x="540" y="140" font-size="11" font-weight="bold" fill="#fbbf24">PK  id BIGINT</text>
+  <text x="540" y="160" font-size="11" fill="#f8fafc">    name VARCHAR</text>
+  <text x="540" y="180" font-size="11" fill="#94a3b8">    status VARCHAR</text>
+  <text x="540" y="200" font-size="11" fill="#94a3b8">    source VARCHAR</text>
+  <text x="540" y="220" font-weight="bold" font-size="11" fill="#f43f5e">FK  sales_rep_id</text>
+  <text x="540" y="240" font-weight="bold" font-size="11" fill="#f43f5e">FK  customer_id</text>
+
+  <!-- 7. opportunities -->
+  <rect x="530" y="400" width="180" height="170" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 530 430 L 710 430" stroke="#6366f1" stroke-width="1.5" />
+  <text x="620" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">opportunities</text>
+  <text x="540" y="450" font-size="11" font-weight="bold" fill="#fbbf24">PK  id BIGINT</text>
+  <text x="540" y="470" font-size="11" fill="#f8fafc">    name VARCHAR</text>
+  <text x="540" y="490" font-size="11" fill="#94a3b8">    stage VARCHAR</text>
+  <text x="540" y="510" font-size="11" fill="#94a3b8">    amount DECIMAL</text>
+  <text x="540" y="530" font-weight="bold" font-size="11" fill="#f43f5e">FK  customer_id</text>
+  <text x="540" y="550" font-weight="bold" font-size="11" fill="#f43f5e">FK  sales_rep_id</text>
+
+  <!-- 8. tasks -->
+  <rect x="770" y="400" width="180" height="150" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 770 430 L 950 430" stroke="#6366f1" stroke-width="1.5" />
+  <text x="860" y="422" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">tasks</text>
+  <text x="780" y="450" font-size="11" font-weight="bold" fill="#fbbf24">PK  id BIGINT</text>
+  <text x="780" y="470" font-size="11" fill="#f8fafc">    title VARCHAR</text>
+  <text x="780" y="490" font-size="11" fill="#94a3b8">    status VARCHAR</text>
+  <text x="780" y="510" font-weight="bold" font-size="11" fill="#f43f5e">FK  assigned_to_id</text>
+  <text x="780" y="530" font-weight="bold" font-size="11" fill="#f43f5e">FK  created_by_id</text>
+
+  <!-- 9. notifications -->
+  <rect x="770" y="200" width="180" height="130" rx="4" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" />
+  <path d="M 770 230 L 950 230" stroke="#6366f1" stroke-width="1.5" />
+  <text x="860" y="222" text-anchor="middle" font-size="13" font-weight="bold" fill="#f8fafc">notifications</text>
+  <text x="780" y="250" font-size="11" font-weight="bold" fill="#fbbf24">PK  id BIGINT</text>
+  <text x="780" y="270" font-size="11" fill="#94a3b8">    title/content</text>
+  <text x="780" y="290" font-size="11" fill="#94a3b8">    status/type</text>
+  <text x="780" y="310" font-weight="bold" font-size="11" fill="#f43f5e">FK  user_id BIGINT</text>
+
+  <!-- RELATIONSHIP LINES -->
+  <!-- roles -> users (1:N) -->
+  <path d="M 140 200 L 140 400" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- permissions -> role_permissions (1:N) -->
+  <path d="M 140 240 L 290 205" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- roles -> role_permissions (1:N) -->
+  <path d="M 230 145 L 290 175" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- users -> customers (1:N) -->
+  <path d="M 230 485 L 290 485" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- users -> leads (1:N) -->
+  <path d="M 180 400 L 530 185" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- customers -> leads (1:N) -->
+  <path d="M 380 400 L 530 200" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- customers -> opportunities (1:N) -->
+  <path d="M 470 485 L 530 485" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- users -> opportunities (1:N) -->
+  <path d="M 230 550 L 530 550" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- users -> tasks (assignee) (1:N) -->
+  <path d="M 180 570 L 770 510" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+  <!-- users -> notifications (1:N) -->
+  <path d="M 180 400 L 770 265" stroke="#6366f1" stroke-width="1.5" marker-end="url(#db-crow)" />
+
+</svg>
